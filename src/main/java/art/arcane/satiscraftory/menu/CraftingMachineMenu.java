@@ -64,11 +64,7 @@ public class CraftingMachineMenu extends AbstractContainerMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int index) {
-        if (!stillValid(player)) {
-            return false;
-        }
-        var choices = machine.choices();
-        return index >= 0 && index < choices.size() && machine.selectRecipe(choices.get(index).id());
+        return stillValid(player) && machine.selectRecipe(index);
     }
 
     @Override

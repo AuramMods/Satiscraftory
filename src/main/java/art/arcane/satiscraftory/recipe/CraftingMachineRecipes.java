@@ -6,12 +6,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.DecoratedPotRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.crafting.ShapedRecipe;
-import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.crafting.IShapedRecipe;
 
@@ -22,6 +21,9 @@ import java.util.Optional;
 
 /** Resolves actual recipe grids using a bounded number of distinct input stacks. */
 public final class CraftingMachineRecipes {
+    // Some modded ingredients expand to hundreds of stacks. Bound speculative work on the game thread.
+    private static final int SEARCH_BUDGET = 4_096;
+
     private CraftingMachineRecipes() {
     }
 
@@ -35,8 +37,7 @@ public final class CraftingMachineRecipes {
         }
         List<Choice> choices = new ArrayList<>();
         for (CraftingRecipe recipe : level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
-            if ((recipe instanceof ShapedRecipe || recipe instanceof ShapelessRecipe)
-                    && !recipe.getResultItem(level.registryAccess()).is(requested.getItem())) {
+            if (!hasOutput(level, recipe, requested)) {
                 continue;
             }
             var search = new Search(level, recipe, requested, List.of(), maxTypes, true);
@@ -53,6 +54,13 @@ public final class CraftingMachineRecipes {
         choices.sort(Comparator.comparing((Choice choice) -> !choice.id().getNamespace().equals("minecraft"))
                 .thenComparing(choice -> choice.id().toString()));
         return List.copyOf(choices);
+    }
+
+    private static boolean hasOutput(Level level, CraftingRecipe recipe, ItemStack requested) {
+        // The pottery recipe has a known output but no static result stack.
+        return recipe instanceof DecoratedPotRecipe
+                ? requested.is(Items.DECORATED_POT)
+                : recipe.getResultItem(level.registryAccess()).is(requested.getItem());
     }
 
     /** Tests a partial delivery while reserving enough buffers for all missing ingredient types. */
@@ -93,11 +101,14 @@ public final class CraftingMachineRecipes {
         if (found.isEmpty() || !(found.get() instanceof CraftingRecipe recipe) || input.isEmpty()) {
             return 0;
         }
-        int maximum = (int) cells(recipe).stream().filter(cell -> cell.ingredient().test(input)).count();
+        var search = new Search(level, recipe, requested, List.of(input.copyWithCount(9)), maxTypes, true);
+        int maximum = (int) search.cells.stream().filter(cell -> cell.ingredient().test(input)).count();
         for (int count = maximum; count > 0; count--) {
-            var search = new Search(level, recipe, requested, List.of(input.copyWithCount(9)), maxTypes, true, count);
-            if (search.solve()) {
+            if (search.solve(count)) {
                 return count;
+            }
+            if (search.remainingWork == 0) {
+                break;
             }
         }
         return 0;
@@ -154,17 +165,12 @@ public final class CraftingMachineRecipes {
         private final int maxTypes;
         private final int fixedTypes;
         private final boolean allowNewTypes;
-        private final int minimumFirstUses;
         private final TransientCraftingContainer grid = emptyGrid();
+        private int remainingWork = SEARCH_BUDGET;
         private ItemStack result = ItemStack.EMPTY;
 
         private Search(Level level, CraftingRecipe recipe, ItemStack requested, List<ItemStack> fixed,
                 int maxTypes, boolean allowNewTypes) {
-            this(level, recipe, requested, fixed, maxTypes, allowNewTypes, 0);
-        }
-
-        private Search(Level level, CraftingRecipe recipe, ItemStack requested, List<ItemStack> fixed,
-                int maxTypes, boolean allowNewTypes, int minimumFirstUses) {
             this.level = level;
             this.recipe = recipe;
             this.requested = requested;
@@ -174,14 +180,28 @@ public final class CraftingMachineRecipes {
             this.maxTypes = maxTypes;
             this.fixedTypes = fixed.size();
             this.allowNewTypes = allowNewTypes;
-            this.minimumFirstUses = minimumFirstUses;
         }
 
         private boolean solve() {
-            return !cells.isEmpty() && recipe.canCraftInDimensions(3, 3) && fill(0);
+            return solve(0);
         }
 
-        private boolean fill(int index) {
+        private boolean solve(int minimumFirstUses) {
+            return !cells.isEmpty() && recipe.canCraftInDimensions(3, 3) && fill(0, minimumFirstUses);
+        }
+
+        private boolean spendWork() {
+            if (remainingWork == 0) {
+                return false;
+            }
+            remainingWork--;
+            return true;
+        }
+
+        private boolean fill(int index, int minimumFirstUses) {
+            if (!spendWork()) {
+                return false;
+            }
             if (minimumFirstUses > 0) {
                 int possible = used[0];
                 for (int remaining = index; remaining < cells.size(); remaining++) {
@@ -212,19 +232,22 @@ public final class CraftingMachineRecipes {
                 return true;
             }
             Cell cell = cells.get(index);
-            for (int type = 0; type < stacks.size(); type++) {
+            for (int type = 0; remainingWork > 0 && type < stacks.size(); type++) {
                 ItemStack stack = stacks.get(type);
                 if (used[type] < stack.getCount() && cell.ingredient().test(stack)) {
                     used[type]++;
                     grid.setItem(cell.slot(), stack.copyWithCount(1));
-                    if (fill(index + 1)) {
+                    if (fill(index + 1, minimumFirstUses)) {
                         return true;
                     }
                     used[type]--;
                 }
             }
-            if (allowNewTypes && stacks.size() < maxTypes) {
+            if (remainingWork > 0 && allowNewTypes && stacks.size() < maxTypes) {
                 for (ItemStack candidate : cell.ingredient().getItems()) {
+                    if (!spendWork()) {
+                        break;
+                    }
                     if (stacks.stream().anyMatch(other -> ItemStack.isSameItemSameTags(candidate, other))) {
                         continue;
                     }
@@ -232,7 +255,7 @@ public final class CraftingMachineRecipes {
                     stacks.add(candidate.copyWithCount(9));
                     used[type] = 1;
                     grid.setItem(cell.slot(), candidate.copyWithCount(1));
-                    if (fill(index + 1)) {
+                    if (fill(index + 1, minimumFirstUses)) {
                         return true;
                     }
                     stacks.remove(type);

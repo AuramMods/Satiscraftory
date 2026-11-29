@@ -1,14 +1,20 @@
 package art.arcane.satiscraftory.client;
 
+import art.arcane.satiscraftory.Satiscraftory;
 import art.arcane.satiscraftory.menu.CraftingMachineMenu;
 import art.arcane.satiscraftory.network.CraftingMachineNetwork;
 import art.arcane.satiscraftory.recipe.CraftingMachineRecipes;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RecipesUpdatedEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import java.util.List;
 import java.util.Optional;
@@ -19,8 +25,8 @@ public class CraftingMachineScreen<T extends CraftingMachineMenu> extends Abstra
     private static final int VISIBLE_ROWS = 3;
     private List<CraftingMachineRecipes.Choice> choices = List.of();
     private ItemStack lastTemplate = ItemStack.EMPTY;
+    private boolean recipesDirty = true;
     private int scroll;
-    private int refreshTicks;
 
     protected CraftingMachineScreen(T menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -45,26 +51,32 @@ public class CraftingMachineScreen<T extends CraftingMachineMenu> extends Abstra
         CraftingMachineNetwork.setTemplate(menu.containerId, stack);
     }
 
-    private void refreshRecipes() {
+    @Override
+    protected void containerTick() {
+        super.containerTick();
         ItemStack template = menu.machine().template();
-        if (minecraft.level != null && (!ItemStack.isSameItemSameTags(template, lastTemplate) || refreshTicks >= 20)) {
-            lastTemplate = template.copy();
-            choices = CraftingMachineRecipes.find(minecraft.level, template, menu.machine().spec().inputSlots());
+        if (recipesDirty || !ItemStack.isSameItemSameTags(template, lastTemplate)) {
+            lastTemplate = template;
+            choices = menu.machine().choices();
             scroll = Math.min(scroll, Math.max(0, choices.size() - VISIBLE_ROWS));
-            refreshTicks = 0;
+            recipesDirty = false;
+        }
+    }
+
+    @Mod.EventBusSubscriber(modid = Satiscraftory.MODID, value = Dist.CLIENT)
+    public static final class RecipeUpdates {
+        private RecipeUpdates() {}
+
+        @SubscribeEvent
+        public static void recipesUpdated(RecipesUpdatedEvent event) {
+            if (Minecraft.getInstance().screen instanceof CraftingMachineScreen<?> screen) {
+                screen.recipesDirty = true;
+            }
         }
     }
 
     @Override
-    protected void containerTick() {
-        super.containerTick();
-        refreshTicks++;
-        refreshRecipes();
-    }
-
-    @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        refreshRecipes();
         graphics.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, 0xff362b20);
         graphics.fill(leftPos + 2, topPos + 2, leftPos + imageWidth - 2, topPos + imageHeight - 2, 0xffc78022);
         graphics.fill(leftPos + 4, topPos + 4, leftPos + imageWidth - 4, topPos + imageHeight - 4, 0xffefe6d4);

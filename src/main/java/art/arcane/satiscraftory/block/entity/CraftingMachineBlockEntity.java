@@ -136,11 +136,15 @@ public abstract class CraftingMachineBlockEntity extends BlockEntity implements 
         syncToClient();
     }
 
-    public boolean selectRecipe(ResourceLocation id) {
-        if (level == null || level.isClientSide || choices().stream().noneMatch(choice -> choice.id().equals(id))) {
+    public boolean selectRecipe(int index) {
+        if (level == null || level.isClientSide || index < 0) {
             return false;
         }
-        recipeId = id;
+        var choices = choices();
+        if (index >= choices.size()) {
+            return false;
+        }
+        recipeId = choices.get(index).id();
         setChanged();
         process();
         syncToClient();

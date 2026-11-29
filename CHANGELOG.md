@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Fix a server stall when setting a crafting machine template, including pickaxes dragged from JEI. Skip recipes for other outputs and limit the search for complex ingredient combinations.
+- Refresh crafting machine recipe lists when the template or synchronized recipes change.
+
 ## 1.1.4 — 2026-11-26
 
 - Add 36 Satiscraftory loading screen tips for the optional Tips mod, covering belt placement, routing, jam diagnosis, and machine setup.
