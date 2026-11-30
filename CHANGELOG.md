@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.6 — 2026-11-29
 
 - Give the Constructor, Assembler, Manufacturer, and Smelter custom industrial models and pixel textures, with recessed belt ports and distinct machinery on top.
 - Redesign the Splitter, Smart Splitter, and Merger with color-coded housings and flow diagrams. Update the Field Guide and loading tips to identify the new ports.
