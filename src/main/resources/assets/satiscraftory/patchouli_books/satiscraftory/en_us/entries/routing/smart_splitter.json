@@ -7,7 +7,7 @@
     {
       "type": "patchouli:crafting",
       "recipe": "satiscraftory:smart_splitter",
-      "text": "Gold ingots in the corners, comparators on the four edges, and a Splitter in the center make one Smart Splitter. It keeps the Splitter shape with a green tint."
+      "text": "Gold ingots in the corners, comparators on the four edges, and a Splitter in the center make one Smart Splitter. Look for its green control panel and three filter indicators."
     },
     {
       "type": "patchouli:text",

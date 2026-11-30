@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Give the Constructor, Assembler, Manufacturer, and Smelter custom industrial models and pixel textures, with recessed belt ports and distinct machinery on top.
+- Redesign the Splitter, Smart Splitter, and Merger with color-coded housings and flow diagrams. Update the Field Guide and loading tips to identify the new ports.
+
 ## 1.1.5 — 2026-11-29
 
 - Fix a server stall when setting a crafting machine template, including pickaxes dragged from JEI. Skip recipes for other outputs and limit the search for complex ingredient combinations.

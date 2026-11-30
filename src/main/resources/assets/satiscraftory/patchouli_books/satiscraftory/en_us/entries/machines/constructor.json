@@ -22,7 +22,7 @@
     {
       "type": "patchouli:text",
       "title": "Supply Materials",
-      "text": "One real inventory slot buffers the chosen ingredient. All faces except the output accept items, so three horizontal supply belts can feed it together.$(br2)The dropper face is the output and points away from you on placement. Inputs stay in the buffer until a batch is fully funded."
+      "text": "One real inventory slot buffers the chosen ingredient. All faces except the output accept items, so three horizontal supply belts can feed it together.$(br2)The port marked with pale chevrons is the output and points away from you on placement. Inputs stay in the buffer until a batch is fully funded."
     },
     {
       "type": "patchouli:text",

@@ -1,12 +1,340 @@
 {
-  "parent": "minecraft:block/cube",
-  "textures": {
-    "particle": "minecraft:block/copper_block",
-    "north": "minecraft:block/furnace_front",
-    "south": "minecraft:block/blast_furnace_front",
-    "east": "minecraft:block/copper_block",
-    "west": "minecraft:block/copper_block",
-    "up": "minecraft:block/copper_block",
-    "down": "minecraft:block/copper_block"
-  }
+  "parent": "minecraft:block/block",
+  "textures": {"machine": "satiscraftory:block/smelter", "particle": "satiscraftory:block/machine_steel"},
+  "elements": [
+    {
+      "name": "foundation",
+      "from": [0, 0, 0],
+      "to": [16, 1, 16],
+      "faces": {
+        "down": {"uv": [6.5, 0.5, 7.5, 1.5], "texture": "#machine", "cullface": "down"},
+        "up": {"uv": [6.5, 0.5, 7.5, 1.5], "texture": "#machine"},
+        "north": {"uv": [8.5, 0.5, 9.5, 1.5], "texture": "#machine", "cullface": "north"},
+        "south": {"uv": [8.5, 0.5, 9.5, 1.5], "texture": "#machine", "cullface": "south"},
+        "west": {"uv": [8.5, 0.5, 9.5, 1.5], "texture": "#machine", "cullface": "west"},
+        "east": {"uv": [8.5, 0.5, 9.5, 1.5], "texture": "#machine", "cullface": "east"}
+      }
+    },
+    {
+      "name": "lower_motor_bed",
+      "from": [3, 1, 3],
+      "to": [13, 4, 13],
+      "faces": {
+        "up": {"uv": [4.5, 0.5, 5.5, 1.5], "texture": "#machine"},
+        "north": {"uv": [4.5, 0.5, 5.5, 1.5], "texture": "#machine"},
+        "south": {"uv": [4.5, 0.5, 5.5, 1.5], "texture": "#machine"},
+        "west": {"uv": [4.5, 0.5, 5.5, 1.5], "texture": "#machine"},
+        "east": {"uv": [4.5, 0.5, 5.5, 1.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "armored_corner_shoe",
+      "from": [0.75, 1, 0.75],
+      "to": [3.25, 4.75, 3.25],
+      "faces": {
+        "up": {"uv": [0.5, 0.5, 1.5, 1.5], "texture": "#machine"},
+        "north": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"},
+        "south": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"},
+        "west": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"},
+        "east": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "armored_corner_shoe",
+      "from": [12.75, 1, 0.75],
+      "to": [15.25, 4.75, 3.25],
+      "faces": {
+        "up": {"uv": [0.5, 0.5, 1.5, 1.5], "texture": "#machine"},
+        "north": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"},
+        "south": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"},
+        "west": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"},
+        "east": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "armored_corner_shoe",
+      "from": [0.75, 1, 12.75],
+      "to": [3.25, 4.75, 15.25],
+      "faces": {
+        "up": {"uv": [0.5, 0.5, 1.5, 1.5], "texture": "#machine"},
+        "north": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"},
+        "south": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"},
+        "west": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"},
+        "east": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "armored_corner_shoe",
+      "from": [12.75, 1, 12.75],
+      "to": [15.25, 4.75, 15.25],
+      "faces": {
+        "up": {"uv": [0.5, 0.5, 1.5, 1.5], "texture": "#machine"},
+        "north": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"},
+        "south": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"},
+        "west": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"},
+        "east": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "machine_body",
+      "from": [1.25, 4.75, 1.25],
+      "to": [14.75, 11.75, 14.75],
+      "faces": {
+        "down": {"uv": [2.5, 0.5, 3.5, 1.5], "texture": "#machine"},
+        "north": {"uv": [0.5, 4.5, 1.5, 5.5], "texture": "#machine"},
+        "south": {"uv": [12.5, 2.5, 13.5, 3.5], "texture": "#machine"},
+        "west": {"uv": [12.5, 0.5, 13.5, 1.5], "texture": "#machine"},
+        "east": {"uv": [12.5, 0.5, 13.5, 1.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "upper_seam",
+      "from": [1, 11.75, 1],
+      "to": [15, 12.25, 15],
+      "faces": {
+        "down": {"uv": [2.5, 0.5, 3.5, 1.5], "texture": "#machine"},
+        "up": {"uv": [2.5, 0.5, 3.5, 1.5], "texture": "#machine"},
+        "north": {"uv": [10.5, 0.5, 11.5, 1.5], "texture": "#machine"},
+        "south": {"uv": [10.5, 0.5, 11.5, 1.5], "texture": "#machine"},
+        "west": {"uv": [10.5, 0.5, 11.5, 1.5], "texture": "#machine"},
+        "east": {"uv": [10.5, 0.5, 11.5, 1.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "north_transfer_rollers",
+      "from": [4, 1, 0],
+      "to": [12, 1.25, 2.5],
+      "faces": {
+        "up": {"uv": [4.5, 2.5, 5.5, 3.5], "texture": "#machine"},
+        "north": {"uv": [2.5, 0.5, 3.5, 1.5], "texture": "#machine", "cullface": "north"},
+        "south": {"uv": [2.5, 0.5, 3.5, 1.5], "texture": "#machine"},
+        "west": {"uv": [2.5, 0.5, 3.5, 1.5], "texture": "#machine"},
+        "east": {"uv": [2.5, 0.5, 3.5, 1.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "north_left_doorpost",
+      "from": [2, 1, 0],
+      "to": [4, 4.5, 1.875],
+      "faces": {
+        "up": {"uv": [10.5, 0.5, 11.5, 1.5], "texture": "#machine"},
+        "north": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine", "cullface": "north"},
+        "south": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"},
+        "west": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"},
+        "east": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "north_right_doorpost",
+      "from": [12, 1, 0],
+      "to": [14, 4.5, 1.875],
+      "faces": {
+        "up": {"uv": [10.5, 0.5, 11.5, 1.5], "texture": "#machine"},
+        "north": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine", "cullface": "north"},
+        "south": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"},
+        "west": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"},
+        "east": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "north_lintel",
+      "from": [4, 3, 0],
+      "to": [12, 4.5, 2.5],
+      "faces": {
+        "down": {"uv": [2.5, 0.5, 3.5, 1.5], "texture": "#machine"},
+        "up": {"uv": [10.5, 0.5, 11.5, 1.5], "texture": "#machine"},
+        "north": {"uv": [6.5, 2.5, 7.5, 3.5], "texture": "#machine", "cullface": "north"},
+        "south": {"uv": [2.5, 0.5, 3.5, 1.5], "texture": "#machine"},
+        "west": {"uv": [2.5, 0.5, 3.5, 1.5], "texture": "#machine"},
+        "east": {"uv": [2.5, 0.5, 3.5, 1.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "north_shadow",
+      "from": [4, 1.25, 2.5],
+      "to": [12, 3, 2.75],
+      "faces": {
+        "north": {"uv": [4.5, 0.5, 5.5, 1.5], "texture": "#machine"},
+        "west": {"uv": [4.5, 0.5, 5.5, 1.5], "texture": "#machine"},
+        "east": {"uv": [4.5, 0.5, 5.5, 1.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "east_heat_sink",
+      "from": [14, 1, 4],
+      "to": [15.5, 4.1, 12],
+      "faces": {
+        "up": {"uv": [0.5, 0.5, 1.5, 1.5], "texture": "#machine", "rotation": 90},
+        "north": {"uv": [10.5, 2.5, 11.5, 3.5], "texture": "#machine"},
+        "south": {"uv": [10.5, 2.5, 11.5, 3.5], "texture": "#machine"},
+        "west": {"uv": [10.5, 2.5, 11.5, 3.5], "texture": "#machine"},
+        "east": {"uv": [2.5, 4.5, 3.5, 5.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "east_cooling_fins",
+      "from": [14.75, 5.25, 3],
+      "to": [15.45, 10.75, 13],
+      "faces": {
+        "down": {"uv": [10.5, 2.5, 11.5, 3.5], "texture": "#machine"},
+        "up": {"uv": [10.5, 0.5, 11.5, 1.5], "texture": "#machine", "rotation": 90},
+        "north": {"uv": [10.5, 2.5, 11.5, 3.5], "texture": "#machine"},
+        "south": {"uv": [10.5, 2.5, 11.5, 3.5], "texture": "#machine"},
+        "east": {"uv": [2.5, 4.5, 3.5, 5.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "south_transfer_rollers",
+      "from": [4, 1, 13.5],
+      "to": [12, 1.25, 16],
+      "faces": {
+        "up": {"uv": [4.5, 2.5, 5.5, 3.5], "texture": "#machine", "rotation": 180},
+        "north": {"uv": [2.5, 0.5, 3.5, 1.5], "texture": "#machine"},
+        "south": {"uv": [2.5, 0.5, 3.5, 1.5], "texture": "#machine", "cullface": "south"},
+        "west": {"uv": [2.5, 0.5, 3.5, 1.5], "texture": "#machine"},
+        "east": {"uv": [2.5, 0.5, 3.5, 1.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "south_left_doorpost",
+      "from": [12, 1, 14.125],
+      "to": [14, 4.5, 16],
+      "faces": {
+        "up": {"uv": [10.5, 0.5, 11.5, 1.5], "texture": "#machine", "rotation": 180},
+        "north": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"},
+        "south": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine", "cullface": "south"},
+        "west": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"},
+        "east": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "south_right_doorpost",
+      "from": [2, 1, 14.125],
+      "to": [4, 4.5, 16],
+      "faces": {
+        "up": {"uv": [10.5, 0.5, 11.5, 1.5], "texture": "#machine", "rotation": 180},
+        "north": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"},
+        "south": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine", "cullface": "south"},
+        "west": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"},
+        "east": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "south_lintel",
+      "from": [4, 3, 13.5],
+      "to": [12, 4.5, 16],
+      "faces": {
+        "down": {"uv": [2.5, 0.5, 3.5, 1.5], "texture": "#machine"},
+        "up": {"uv": [10.5, 0.5, 11.5, 1.5], "texture": "#machine", "rotation": 180},
+        "north": {"uv": [2.5, 0.5, 3.5, 1.5], "texture": "#machine"},
+        "south": {"uv": [8.5, 2.5, 9.5, 3.5], "texture": "#machine", "cullface": "south"},
+        "west": {"uv": [2.5, 0.5, 3.5, 1.5], "texture": "#machine"},
+        "east": {"uv": [2.5, 0.5, 3.5, 1.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "south_shadow",
+      "from": [4, 1.25, 13.25],
+      "to": [12, 3, 13.5],
+      "faces": {
+        "south": {"uv": [4.5, 0.5, 5.5, 1.5], "texture": "#machine"},
+        "west": {"uv": [4.5, 0.5, 5.5, 1.5], "texture": "#machine"},
+        "east": {"uv": [4.5, 0.5, 5.5, 1.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "west_heat_sink",
+      "from": [0.5, 1, 4],
+      "to": [2, 4.1, 12],
+      "faces": {
+        "up": {"uv": [0.5, 0.5, 1.5, 1.5], "texture": "#machine", "rotation": 270},
+        "north": {"uv": [10.5, 2.5, 11.5, 3.5], "texture": "#machine"},
+        "south": {"uv": [10.5, 2.5, 11.5, 3.5], "texture": "#machine"},
+        "west": {"uv": [2.5, 4.5, 3.5, 5.5], "texture": "#machine"},
+        "east": {"uv": [10.5, 2.5, 11.5, 3.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "west_cooling_fins",
+      "from": [0.55, 5.25, 3],
+      "to": [1.25, 10.75, 13],
+      "faces": {
+        "down": {"uv": [10.5, 2.5, 11.5, 3.5], "texture": "#machine"},
+        "up": {"uv": [10.5, 0.5, 11.5, 1.5], "texture": "#machine", "rotation": 270},
+        "north": {"uv": [10.5, 2.5, 11.5, 3.5], "texture": "#machine"},
+        "south": {"uv": [10.5, 2.5, 11.5, 3.5], "texture": "#machine"},
+        "west": {"uv": [2.5, 4.5, 3.5, 5.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "refractory_lid",
+      "from": [2.25, 12.25, 2.25],
+      "to": [13.75, 13.15, 13.75],
+      "faces": {
+        "up": {"uv": [2.5, 4.5, 3.5, 5.5], "texture": "#machine"},
+        "north": {"uv": [10.5, 2.5, 11.5, 3.5], "texture": "#machine"},
+        "south": {"uv": [10.5, 2.5, 11.5, 3.5], "texture": "#machine"},
+        "west": {"uv": [10.5, 2.5, 11.5, 3.5], "texture": "#machine"},
+        "east": {"uv": [10.5, 2.5, 11.5, 3.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "exhaust_duct",
+      "from": [2.75, 13.15, 7],
+      "to": [6.9, 15, 12.8],
+      "faces": {
+        "north": {"uv": [10.5, 2.5, 11.5, 3.5], "texture": "#machine"},
+        "south": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"},
+        "west": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"},
+        "east": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "exhaust_cap",
+      "from": [2.63, 15, 6.85],
+      "to": [7.02, 15.9, 12.95],
+      "faces": {
+        "up": {"uv": [0.5, 2.5, 1.5, 3.5], "texture": "#machine"},
+        "north": {"uv": [10.5, 0.5, 11.5, 1.5], "texture": "#machine"},
+        "south": {"uv": [10.5, 0.5, 11.5, 1.5], "texture": "#machine"},
+        "west": {"uv": [10.5, 0.5, 11.5, 1.5], "texture": "#machine"},
+        "east": {"uv": [10.5, 0.5, 11.5, 1.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "exhaust_duct",
+      "from": [9.1, 13.15, 7],
+      "to": [13.25, 15, 12.8],
+      "faces": {
+        "north": {"uv": [10.5, 2.5, 11.5, 3.5], "texture": "#machine"},
+        "south": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"},
+        "west": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"},
+        "east": {"uv": [14.5, 0.5, 15.5, 1.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "exhaust_cap",
+      "from": [8.98, 15, 6.85],
+      "to": [13.37, 15.9, 12.95],
+      "faces": {
+        "up": {"uv": [0.5, 2.5, 1.5, 3.5], "texture": "#machine"},
+        "north": {"uv": [10.5, 0.5, 11.5, 1.5], "texture": "#machine"},
+        "south": {"uv": [10.5, 0.5, 11.5, 1.5], "texture": "#machine"},
+        "west": {"uv": [10.5, 0.5, 11.5, 1.5], "texture": "#machine"},
+        "east": {"uv": [10.5, 0.5, 11.5, 1.5], "texture": "#machine"}
+      }
+    },
+    {
+      "name": "temperature_gauge",
+      "from": [4, 13.15, 2.75],
+      "to": [12, 14.2, 5.75],
+      "faces": {
+        "up": {"uv": [6.5, 4.5, 7.5, 5.5], "texture": "#machine"},
+        "north": {"uv": [10.5, 2.5, 11.5, 3.5], "texture": "#machine"},
+        "south": {"uv": [10.5, 2.5, 11.5, 3.5], "texture": "#machine"},
+        "west": {"uv": [10.5, 2.5, 11.5, 3.5], "texture": "#machine"},
+        "east": {"uv": [10.5, 2.5, 11.5, 3.5], "texture": "#machine"}
+      }
+    }
+  ]
 }
